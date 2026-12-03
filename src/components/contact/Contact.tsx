@@ -57,9 +57,11 @@ const Contact = () => {
 
               {/* Badges bottom */}
               <div className="justify-center flex flex-col sm:flex-row items-center md:items-start gap-4 lg:gap-8 pb-4 md:pb-0">
-                <span
-                  className={`block opacity-80 ${contactContent.leftColumn.appStore.disabled ? 'cursor-not-allowed' : ''}`}
-                  aria-disabled={contactContent.leftColumn.appStore.disabled}
+                <a
+                  href={contactContent.leftColumn.appStore.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block transition-opacity hover:opacity-80"
                 >
                   <img
                     src={contactContent.leftColumn.appStore.src}
@@ -69,10 +71,12 @@ const Contact = () => {
                     loading="lazy"
                     className="h-12 lg:mr-8"
                   />
-                </span>
-                <span
-                  className={`block opacity-80 ${contactContent.leftColumn.googlePlay.disabled ? 'cursor-not-allowed' : ''}`}
-                  aria-disabled={contactContent.leftColumn.googlePlay.disabled}
+                </a>
+                <a
+                  href={contactContent.leftColumn.googlePlay.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block transition-opacity hover:opacity-80"
                 >
                   <img
                     src={contactContent.leftColumn.googlePlay.src}
@@ -82,7 +86,7 @@ const Contact = () => {
                     loading="lazy"
                     className="h-12"
                   />
-                </span>
+                </a>
               </div>
             </div>
 
