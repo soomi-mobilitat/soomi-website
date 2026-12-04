@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { navItems, footerContent } from './Layout.data';
+import InstagramIcon from '@/components/ui/instagram-icon';
 
 // The year never changes while the page is open, so there is nothing to subscribe to
 const subscribe = () => () => {};
@@ -39,14 +40,26 @@ const Footer = () => {
             <p className="text-gray-600 text-sm text-center">{footerContent.slogan}</p>
           </div>
 
-          {/* Column 2: Email, vertically centered */}
-          <div className="flex-1 flex items-center justify-center text-center md:text-left text-sm text-gray-600">
-            {footerContent.contactLabel}
+          {/* Column 2: Email and Instagram, vertically centered */}
+          <div className="flex-1 flex flex-col items-center gap-3 text-center text-sm text-gray-600">
+            <div>
+              {footerContent.contactLabel}
+              <a
+                href={`mailto:${footerContent.email}`}
+                className="text-soomi-500 font-extrabold text-xl md:text-2xl tracking-wide hover:underline ml-2"
+              >
+                {footerContent.email}
+              </a>
+            </div>
             <a
-              href={`mailto:${footerContent.email}`}
-              className="text-soomi-500 font-extrabold text-xl md:text-2xl tracking-wide hover:underline ml-2"
+              href={footerContent.instagram.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${footerContent.instagram.label} (${footerContent.instagram.handle})`}
+              className="inline-flex items-center gap-2 text-gray-600 hover:text-soomi-600 font-medium"
             >
-              {footerContent.email}
+              <InstagramIcon className="h-5 w-5" />
+              {footerContent.instagram.handle}
             </a>
           </div>
 

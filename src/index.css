@@ -341,3 +341,48 @@
 section[id] {
   scroll-margin-top: 24px;
 }
+/* Endless logo strip: the track holds two identical copies and slides by one copy's width */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Without motion, one copy wraps and stands still */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+  }
+
+  .marquee-track {
+    animation: none;
+    width: auto;
+    justify-content: center;
+  }
+
+  .marquee-track > ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1.5rem;
+    flex-shrink: 1;
+  }
+
+  .marquee-track > [aria-hidden] {
+    display: none;
+  }
+}

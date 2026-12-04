@@ -55,7 +55,7 @@ const Mission = () => {
 
             {/* LEFT: Challenges */}
             <div className="flex flex-col h-full text-center md:text-left">
-              <h3 className="heading-md text-gray-900 mb-6 flex items-center gap-2 text-green-700">
+              <h3 className="heading-md text-gray-900 mb-6 flex items-center gap-2 text-secondary-500">
                 <Unplug className="h-6 w-6" />
                 {missionContent.challengesHeader}
               </h3>
@@ -79,7 +79,7 @@ const Mission = () => {
 
             {/* RIGHT: Values */}
             <div className="flex flex-col h-full text-center md:text-left">
-              <h3 className="heading-md mb-6 text-green-700">
+              <h3 className="heading-md mb-6 text-secondary-500">
                 {missionContent.valuesHeader}
               </h3>
               <ul className="space-y-3">

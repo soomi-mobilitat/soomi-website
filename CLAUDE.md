@@ -18,18 +18,19 @@ There are no tests configured in this project.
 
 Single-page React app (Vite + TypeScript + Tailwind) for the Soomi website — a carpooling platform for local communities.
 
-**Single page, section-based layout.** The only real route is `/` (`src/pages/Index.tsx`), which renders all sections vertically: `Header → Hero → Features → Mission → Services → Contact → Footer`. Navigation uses anchor links (`#inici`, `#caracteristiques`, `#missio-valors`, `#serveis`, `#contacte`). `src/App.tsx` just renders `Index` (no router or providers: GitHub Pages serves its own 404 for unknown paths). A single `IntersectionObserver` in `Index.tsx` reveals `.animate-on-scroll` elements; the hero is not animated that way so it paints straight from the prerendered HTML.
+**Single page, section-based layout.** The only real route is `/` (`src/pages/Index.tsx`), which renders all sections vertically: `Header → Hero → Features → Mission → Services → Collaborators → Contact → Footer`. Navigation uses anchor links (`#inici`, `#caracteristiques`, `#missio-valors`, `#serveis`, `#collaboradors`, `#contacte`). `src/App.tsx` just renders `Index` (no router or providers: GitHub Pages serves its own 404 for unknown paths). A single `IntersectionObserver` in `Index.tsx` reveals `.animate-on-scroll` elements; the hero is not animated that way so it paints straight from the prerendered HTML.
 
 **Prerendered at build time.** `npm run build` renders `<App />` to static HTML (`src/entry-server.tsx` → `scripts/prerender.mjs`), injects it into `dist/index.html` with the CSS inlined and the font preloaded; `src/main.tsx` then hydrates it (the dev server still renders client-side). Components must therefore render without browser APIs: only touch `window`/`document` inside effects or event handlers (see `useIsMobile`, which uses `useSyncExternalStore` with a server fallback), and keep the first render identical on server and client.
 
 **Content/component separation.** Each section component has a co-located `*.data.js` file holding all copy/content (in Catalan). To change text, edit the `.data.js` file — not the component. Example: `src/components/hero/Hero.data.js` + `src/components/hero/Hero.tsx`.
 
 **Data files:**
-- `src/components/layout/Layout.data.js` — nav items and footer content (shared by Header and Footer)
+- `src/components/layout/Layout.data.js` — nav items and footer content, including the Instagram link (shared by Header, Footer and Contact)
 - `src/components/hero/Hero.data.js`
 - `src/components/features/Features.data.js`
 - `src/components/mission/Mission.data.js`
 - `src/components/services/Services.data.js`
+- `src/components/collaborators/Collaborators.data.js` — pilot description, partner logos (marquee) and funder logos (fixed order)
 - `src/components/contact/Contact.data.js`
 
 **Styling conventions:**
@@ -41,4 +42,4 @@ Single-page React app (Vite + TypeScript + Tailwind) for the Soomi website — a
 
 **UI components** in `src/components/ui/` are shadcn/ui-style components. `SpacedSoomiLogo` in `src/components/ui/spaced-soomi-logo.tsx` applies corporate logo spacing rules (margin factors differ between `"main"` and `"secondary"` logo types).
 
-**Assets** live in `public/assets/`: SVG icons in `/assets/icons/`, images in `/assets/images/`. Everything under `public/` is deployed, so only put optimized, referenced files there (e.g. resized WebP). Source originals (full-size PNG captures, etc.) go in `design/` at the repo root, e.g. `design/screenshots/`, which is not deployed.
+**Assets** live in `public/assets/`: SVG icons in `/assets/icons/`, images in `/assets/images/`. Everything under `public/` is deployed, so only put optimized, referenced files there (e.g. resized WebP). Source originals (full-size PNG captures, etc.) go in `design/` at the repo root, e.g. `design/screenshots/` and `design/collaborators/`, which is not deployed.

@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { Mail } from 'lucide-react';
 import { contactContent } from './Contact.data.js';
+import { footerContent } from '@/components/layout/Layout.data.js';
+import InstagramIcon from '@/components/ui/instagram-icon';
 
 const MOBILE_BREAKPOINT = 768
 
@@ -97,16 +99,30 @@ const Contact = () => {
                 </p>
               </div>
 
-              {/* Email bottom */}
-              <a
-                href={`mailto:${contactContent.rightColumn.email}`}
-                className="inline-flex items-center justify-center gap-2 bg-soomi-500 hover:bg-soomi-600 text-white px-4 py-2 rounded-full transition-colors max-w-full"
-              >
-                <Mail className="h-5 w-5 shrink-0" />
-                <b className="text-xs sm:text-sm md:text-lg lg:text-2xl truncate">
-                  {contactContent.rightColumn.email}
-                </b>
-              </a>
+              {/* Email and Instagram, at the bottom */}
+              <div className="flex flex-col gap-4">
+                <a
+                  href={`mailto:${contactContent.rightColumn.email}`}
+                  className="inline-flex items-center justify-center gap-2 bg-soomi-500 hover:bg-soomi-600 text-white px-4 py-2 rounded-full transition-colors max-w-full"
+                >
+                  <Mail className="h-5 w-5 shrink-0" />
+                  <b className="text-xs sm:text-sm md:text-lg lg:text-2xl truncate">
+                    {contactContent.rightColumn.email}
+                  </b>
+                </a>
+
+                <a
+                  href={footerContent.instagram.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 border border-soomi-500 text-gray-700 hover:bg-soomi-50 px-4 py-2 rounded-full transition-colors max-w-full"
+                >
+                  <InstagramIcon className="h-5 w-5 shrink-0 text-soomi-600" />
+                  <span className="text-sm md:text-base">
+                    {footerContent.instagram.label} <b>{footerContent.instagram.handle}</b>
+                  </span>
+                </a>
+              </div>
             </div>
 
           </div>

@@ -36,7 +36,7 @@ const ScreenshotCarousel = ({ screenshots }: { screenshots: Screenshot[] }) => {
               key={slot}
               // The prerendered HTML has two slots: hide the second one on phones until hydration removes it
               className={cn(
-                'relative aspect-[1080/2424] w-[260px] sm:w-[280px] md:w-[220px] lg:w-[230px] xl:w-[260px] overflow-hidden rounded-[11%/4.9%] shadow-xl',
+                'relative aspect-[1206/2622] w-[260px] sm:w-[280px] md:w-[220px] lg:w-[230px] xl:w-[260px] overflow-hidden rounded-[11%/5.1%] shadow-xl',
                 slot === 1 && 'hidden md:block'
               )}
             >
@@ -47,7 +47,7 @@ const ScreenshotCarousel = ({ screenshots }: { screenshots: Screenshot[] }) => {
                   srcSet={srcSetFor(shot.src)}
                   alt={shot.alt}
                   width={720}
-                  height={1616}
+                  height={1565}
                   aria-hidden={i !== active}
                   // Only the shown screenshot competes for bandwidth on load
                   loading={i === active ? undefined : 'lazy'}

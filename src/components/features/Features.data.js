@@ -18,13 +18,13 @@ export const featuresContent = [
     icon: 'Users',
     title: 'Comunitats',
     description:
-      "Uneix-te a comunitats públiques o privades. Crea noves comunitats i convida altres usuaris a unir-s'hi.",
+      "Uneix-te a les comunitats del teu territori i coordina't amb els seus membres per compartir els trajectes habituals.",
   },
   {
     icon: 'Car',
     title: 'Crea Trajectes',
     description:
-      'Ofereix els seients disponibles del teu vehicle a altres membres de la teva comunitat.',
+      'Ofereix els seients lliures del teu vehicle als membres de la teva comunitat, o convida qui ha demanat un trajecte semblant.',
   },
   {
     icon: 'MapPin',
@@ -36,7 +36,7 @@ export const featuresContent = [
     icon: 'Calendar',
     title: 'Calendari Comunitari',
     description:
-      "Visualitza fàcilment els trajectes que ofereixen o sol·liciten els membres de la teva comunitat.",
+      "Consulta d'un cop d'ull els trajectes de la teva comunitat i publica el mateix trajecte diversos dies alhora.",
   },
   {
     icon: 'MessageSquare',
@@ -48,13 +48,13 @@ export const featuresContent = [
     icon: 'Bell',
     title: 'Notificacions',
     description:
-      "Rep alertes d'actualitzacions de trajectes, missatges comunitaris i anuncis importants.",
+      "Rep avisos de sol·licituds, invitacions i canvis en els teus trajectes, i tingues-los tots a la teva agenda.",
   },
   {
     icon: 'Shield',
-    title: 'Seguretat i Privacitat',
+    title: 'Confiança i Privacitat',
     description:
-      "Verifica la teva identitat, crea comunitats privades i viatja de forma segura.",
+      "Comparteix trajectes només amb membres de les teves comunitats i decideix qui viatja amb tu.",
   },
 
 ];
