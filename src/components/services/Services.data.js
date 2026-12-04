@@ -1,8 +1,15 @@
-import { TabletSmartphone, BarChart3, Megaphone } from 'lucide-react';
+import {
+    TabletSmartphone, BarChart3, Megaphone, Smartphone, Landmark, Users, ShieldCheck, LayoutDashboard,
+    FileChartColumn, SlidersHorizontal, Compass, Headset, Wrench, Bell,
+} from 'lucide-react';
 
 export const servicesContent = {
     header: {
-        title: "Solucionem els reptes de mobilitat de la vostra comunitat", // posar reptes de mobilitat en groc
+        title: {
+            before: "Solucionem els ",
+            highlight: "reptes de mobilitat",
+            after: " de la vostra comunitat",
+        },
         description:
             "Ens adaptem a les necessitats de cada territori o organització, treballant de manera propera i personal.",
         ctaPrimary: {
@@ -20,10 +27,10 @@ export const servicesContent = {
             icon: TabletSmartphone,
             title: "L'app",
             items: [
-                "📱 App disponible per a tots els membres de la vostra comunitat.",
-                "🏛️ Imatge institucional integrada.",
-                "👥 Gestió d'una comunitat oficial de l'organització.",
-                "✅ Sistema de verificació de membres.",
+                { icon: Smartphone, text: "App disponible per a tots els membres de la vostra comunitat." },
+                { icon: Landmark, text: "Imatge institucional integrada." },
+                { icon: Users, text: "Gestió d'una comunitat oficial de l'organització." },
+                { icon: ShieldCheck, text: "Sistema de verificació de membres." },
             ],
             image: "/assets/images/map-pins--geojango-maps.jpg", // Photo by <a href="https://unsplash.com/@geojango_maps?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">GeoJango Maps</a> on <a href="https://unsplash.com/photos/person-holding-red-round-medication-pill-Z8UgB80_46w?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
             imageSrcSet: "/assets/images/map-pins--geojango-maps-640w.webp 640w, /assets/images/map-pins--geojango-maps.webp 1200w",
@@ -35,9 +42,9 @@ export const servicesContent = {
             icon: BarChart3,
             title: "Dades i control directe",
             items: [
-                "📊 Taula de control amb dades en temps real.",
-                "🗓️ Informe periòdic amb les dades d'ús i impacte més rellevants.",
-                "⚙️ Adaptació del projecte a les vostres necessitats.",
+                { icon: LayoutDashboard, text: "Taula de control amb dades en temps real." },
+                { icon: FileChartColumn, text: "Informe periòdic amb les dades d'ús i impacte més rellevants." },
+                { icon: SlidersHorizontal, text: "Adaptació del projecte a les vostres necessitats." },
             ],
             image: "/assets/images/dashboard--deng-xiang.jpg", // Photo by <a href="https://unsplash.com/@dengxiangs?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Deng Xiang</a> on <a href="https://unsplash.com/photos/graphical-user-interface--WXQm_NTK0U?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
             alt: "Dashboard image by Deng Xiang",
@@ -48,10 +55,10 @@ export const servicesContent = {
             icon: Megaphone,
             title: "Comunicació i màrqueting",
             items: [
-                "🧭 Estratègia de comunicació adaptada a la vostra comunitat.",
-                "💬 Atenció als membres i gestió d'incidències.",
-                "🛠️ Suport tècnic continu.",
-                "🔔 Sistema de notificacions i avisos.",
+                { icon: Compass, text: "Estratègia de comunicació adaptada a la vostra comunitat." },
+                { icon: Headset, text: "Atenció als membres i gestió d'incidències." },
+                { icon: Wrench, text: "Suport tècnic continu." },
+                { icon: Bell, text: "Sistema de notificacions i avisos." },
             ],
             image: "/assets/images/marketing--luis-villasmil.jpg", // Photo by <a href="https://unsplash.com/@luisviol?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Luis Villasmil</a> on <a href="https://unsplash.com/photos/person-holding-black-smartphone-4V8uMZx8FYA?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
             imageSrcSet: "/assets/images/marketing--luis-villasmil-640w.webp 640w, /assets/images/marketing--luis-villasmil.webp 1200w",
