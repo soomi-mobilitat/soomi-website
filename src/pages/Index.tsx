@@ -8,6 +8,7 @@ import Footer from '@/components/layout/Footer';
 import ScrollToTopButton from '@/components/ui/scroll-to-top-button';
 import Mission from '@/components/mission/Mission';
 import Services from '@/components/services/Services';
+import Collaborators from '@/components/collaborators/Collaborators';
 
 const Index = () => {
   // Reveal `.animate-on-scroll` elements once they enter the viewport
@@ -36,6 +37,7 @@ const Index = () => {
         <Features />
         <Mission />
         <Services />
+        <Collaborators />
         <Contact />
         <ScrollToTopButton />
       </main>

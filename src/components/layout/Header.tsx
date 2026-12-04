@@ -35,7 +35,7 @@ const Header = () => {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1">
+          <nav className="hidden lg:flex items-center space-x-1">
             {navItems.map((item) => (
               <a
                 key={item.name}
@@ -49,7 +49,7 @@ const Header = () => {
 
           {/* Mobile Navigation Toggle */}
           <button
-            className="md:hidden text-gray-500 hover:text-gray-700"
+            className="lg:hidden text-gray-500 hover:text-gray-700"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle mobile menu"
           >
@@ -61,7 +61,7 @@ const Header = () => {
       {/* Mobile Navigation Menu */}
       <div
         className={cn(
-          'fixed top-0 left-0 right-0 z-40 md:hidden bg-white pt-20 transition-transform duration-300 ease-in-out shadow-md',
+          'fixed top-0 left-0 right-0 z-40 lg:hidden bg-white pt-20 transition-transform duration-300 ease-in-out shadow-md',
           mobileMenuOpen ? 'translate-x-0' : '-translate-y-full'
         )}
       >
