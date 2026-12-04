@@ -11,6 +11,11 @@ export const footerContent = {
     slogan: "Comunitat en moviment",
     email: "contacte@soomi.cat",
     contactLabel: "Escriu-nos a",
+    instagram: {
+        label: "Segueix-nos a Instagram",
+        handle: "@soomi.mob",
+        href: "https://www.instagram.com/soomi.mob/",
+    },
     disclaimers: {
         webCreationYear: 2025,
         rights: "Tots els drets reservats.",

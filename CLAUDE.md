@@ -25,7 +25,7 @@ Single-page React app (Vite + TypeScript + Tailwind) for the Soomi website — a
 **Content/component separation.** Each section component has a co-located `*.data.js` file holding all copy/content (in Catalan). To change text, edit the `.data.js` file — not the component. Example: `src/components/hero/Hero.data.js` + `src/components/hero/Hero.tsx`.
 
 **Data files:**
-- `src/components/layout/Layout.data.js` — nav items and footer content (shared by Header and Footer)
+- `src/components/layout/Layout.data.js` — nav items and footer content, including the Instagram link (shared by Header, Footer and Contact)
 - `src/components/hero/Hero.data.js`
 - `src/components/features/Features.data.js`
 - `src/components/mission/Mission.data.js`
