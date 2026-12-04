@@ -1,6 +1,6 @@
 import {
-    TabletSmartphone, BarChart3, Megaphone, Smartphone, Landmark, Users, ShieldCheck, LayoutDashboard,
-    FileChartColumn, SlidersHorizontal, Compass, Headset, Wrench, Bell,
+    TabletSmartphone, BarChart3, Megaphone, Smartphone, Landmark, Users, Server, LayoutDashboard,
+    FileChartColumn, LockKeyhole, SlidersHorizontal, Compass, Palette, Headset, Wrench, Bell,
 } from 'lucide-react';
 
 export const servicesContent = {
@@ -27,10 +27,10 @@ export const servicesContent = {
             icon: TabletSmartphone,
             title: "L'app",
             items: [
-                { icon: Smartphone, text: "App disponible per a tots els membres de la vostra comunitat." },
-                { icon: Landmark, text: "Imatge institucional integrada." },
-                { icon: Users, text: "Gestió d'una comunitat oficial de l'organització." },
-                { icon: ShieldCheck, text: "Sistema de verificació de membres." },
+                { icon: Landmark, text: "Comunitat oficial dedicada i personalitzada per la vostra organització." },
+                { icon: Users, text: "Accés complet a l'app per a tots els vostres usuaris." },
+                { icon: Smartphone, text: "Disponible per a Android i iPhone." },
+                { icon: Server, text: "Infraestructura adaptada per donar suport al vostre volum d'ús." },
             ],
             image: "/assets/images/map-pins--geojango-maps.jpg", // Photo by <a href="https://unsplash.com/@geojango_maps?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">GeoJango Maps</a> on <a href="https://unsplash.com/photos/person-holding-red-round-medication-pill-Z8UgB80_46w?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
             imageSrcSet: "/assets/images/map-pins--geojango-maps-640w.webp 640w, /assets/images/map-pins--geojango-maps.webp 1200w",
@@ -44,6 +44,7 @@ export const servicesContent = {
             items: [
                 { icon: LayoutDashboard, text: "Taula de control amb dades en temps real." },
                 { icon: FileChartColumn, text: "Informe periòdic amb les dades d'ús i impacte més rellevants." },
+                { icon: LockKeyhole, text: "Dades agregades i anonimitzades, amb total respecte per la privacitat." },
                 { icon: SlidersHorizontal, text: "Adaptació del projecte a les vostres necessitats." },
             ],
             image: "/assets/images/dashboard--deng-xiang.jpg", // Photo by <a href="https://unsplash.com/@dengxiangs?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Deng Xiang</a> on <a href="https://unsplash.com/photos/graphical-user-interface--WXQm_NTK0U?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
@@ -56,6 +57,7 @@ export const servicesContent = {
             title: "Comunicació i màrqueting",
             items: [
                 { icon: Compass, text: "Estratègia de comunicació adaptada a la vostra comunitat." },
+                { icon: Palette, text: "Disseny de materials de difusió per a la vostra comunitat." },
                 { icon: Headset, text: "Atenció als membres i gestió d'incidències." },
                 { icon: Wrench, text: "Suport tècnic continu." },
                 { icon: Bell, text: "Sistema de notificacions i avisos." },
