@@ -33,10 +33,13 @@ export const heroContent = {
     ],
 };
 
-// Fixed order: on wide screens they pair up as (communities, calendar) and (invitation, trips)
+// Fixed order: on wide screens they pair up as (calendar, publishing) and (trip, agenda) and
+// (notifications, chat)
 export const heroScreenshots = [
-    { src: '/assets/images/soomi-screenshots/4_m6plz.webp', alt: 'Llista de comunitats a l\'app Soomi' },
-    { src: '/assets/images/soomi-screenshots/1_m6plz.webp', alt: 'Calendari setmanal amb els trajectes de la comunitat' },
-    { src: '/assets/images/soomi-screenshots/7_m6plz.webp', alt: 'Invitació a un trajecte per acceptar o rebutjar' },
-    { src: '/assets/images/soomi-screenshots/3_m6plz.webp', alt: 'Trajectes disponibles amb horari, preu i places lliures' },
+    { src: '/assets/images/soomi-screenshots/calendari-setmana.webp', alt: 'Calendari setmanal amb els trajectes de la comunitat' },
+    { src: '/assets/images/soomi-screenshots/publica-trajecte.webp', alt: 'Formulari per publicar un trajecte, també en altres dies de la setmana' },
+    { src: '/assets/images/soomi-screenshots/trajecte.webp', alt: 'Detall d\'un trajecte amb el recorregut, el conductor i els passatgers' },
+    { src: '/assets/images/soomi-screenshots/agenda.webp', alt: 'Agenda amb els propers trajectes i l\'estat de cada reserva' },
+    { src: '/assets/images/soomi-screenshots/notificacions.webp', alt: 'Notificacions d\'invitacions i sol·licituds per acceptar o rebutjar' },
+    { src: '/assets/images/soomi-screenshots/xat-comunitat.webp', alt: 'Xat de la comunitat per coordinar els trajectes' },
 ];
