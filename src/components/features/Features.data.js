@@ -52,7 +52,7 @@ export const featuresContent = [
   },
   {
     icon: 'Shield',
-    title: 'Confiança i Privacitat',
+    title: 'Confiança',
     description:
       "Comparteix trajectes només amb membres de les teves comunitats i decideix qui viatja amb tu.",
   },
