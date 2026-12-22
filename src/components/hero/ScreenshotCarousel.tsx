@@ -1,8 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
 
 const INTERVAL_MS = 10000;
+// A swipe this long, mostly sideways, changes the page
+const SWIPE_PX = 40;
+// Sideways trackpad scrolling needed to change the page, and how long one gesture lasts: its
+// momentum keeps sending wheel events after the page has changed
+const WHEEL_PX = 60;
+const WHEEL_GESTURE_MS = 700;
 
 // Pick by screen density rather than layout width: small UI text in the captures needs about 2x
 // the displayed pixels to stay sharp (≈260px wide), so 1x screens get the 540w file and denser ones
@@ -19,6 +25,36 @@ const ScreenshotCarousel = ({ screenshots }: { screenshots: Screenshot[] }) => {
 
   // Keep the page in range when switching between one and two screenshots
   const currentPage = page % pages;
+  const goBy = (step: number) => setPage((currentPage + step + pages) % pages);
+
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const onPointerDown = (e: React.PointerEvent) => {
+    swipeStart.current = { x: e.clientX, y: e.clientY };
+  };
+  const onPointerUp = (e: React.PointerEvent) => {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) >= SWIPE_PX && Math.abs(dx) > Math.abs(dy)) goBy(dx < 0 ? 1 : -1);
+  };
+
+  const wheel = useRef({ dx: 0, lockedUntil: 0 });
+  const onWheel = (e: React.WheelEvent) => {
+    // Vertical scrolling stays the page's
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    const w = wheel.current;
+    if (e.timeStamp < w.lockedUntil) {
+      w.lockedUntil = e.timeStamp + WHEEL_GESTURE_MS;
+      return;
+    }
+    w.dx += e.deltaX;
+    if (Math.abs(w.dx) < WHEEL_PX) return;
+    goBy(w.dx > 0 ? 1 : -1);
+    w.dx = 0;
+    w.lockedUntil = e.timeStamp + WHEEL_GESTURE_MS;
+  };
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -28,7 +64,15 @@ const ScreenshotCarousel = ({ screenshots }: { screenshots: Screenshot[] }) => {
 
   return (
     <div className="relative z-10 flex flex-col items-center">
-      <div className="flex gap-4 lg:gap-6">
+      <div
+        // pan-y: the browser keeps vertical scrolling, the sideways swipe is ours.
+        // overscroll-x-contain: a sideways trackpad scroll doesn't go back in history
+        className="flex gap-4 lg:gap-6 touch-pan-y overscroll-x-contain select-none"
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => (swipeStart.current = null)}
+        onWheel={onWheel}
+      >
         {Array.from({ length: visible }, (_, slot) => {
           const active = (currentPage * visible + slot) % screenshots.length;
           return (
@@ -46,6 +90,8 @@ const ScreenshotCarousel = ({ screenshots }: { screenshots: Screenshot[] }) => {
                   src={shot.src}
                   srcSet={srcSetFor(shot.src)}
                   alt={shot.alt}
+                  // A mouse swipe would drag the image instead
+                  draggable={false}
                   width={720}
                   height={1565}
                   aria-hidden={i !== active}
