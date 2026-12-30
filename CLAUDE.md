@@ -9,6 +9,7 @@ npm run dev        # Start dev server at http://localhost:8080
 npm run build      # Production build (client build + prerender of index.html, see below)
 npm run build:dev  # Development build
 npm run lint       # ESLint with zero warnings tolerance
+npm test           # Tests of the /app page's links (node --test, tests/)
 npm run preview    # Preview production build
 ```
 
@@ -41,5 +42,7 @@ Single-page React app (Vite + TypeScript + Tailwind) for the Soomi website — a
 - `cn()` from `src/lib/utils.ts` for conditional Tailwind classes (clsx + tailwind-merge)
 
 **UI components** in `src/components/ui/` are shadcn/ui-style components. `SpacedSoomiLogo` in `src/components/ui/spaced-soomi-logo.tsx` applies corporate logo spacing rules (margin factors differ between `"main"` and `"secondary"` logo types).
+
+**The `/app` page** (`public/app/`) opens the app or its store. What it does on each device is decided in `links.js`, tested in `tests/app-links.test.mjs`. `tests/fixtures/deep_links.json` is the same file as `test/fixtures/deep_links.json` in the `frontend` repo, whose app reads the same links: change both.
 
 **Assets** live in `public/assets/`: SVG icons in `/assets/icons/`, images in `/assets/images/`. Everything under `public/` is deployed, so only put optimized, referenced files there (e.g. resized WebP). Source originals (full-size PNG captures, etc.) go in `design/` at the repo root, e.g. `design/screenshots/`, `design/collaborators/` and `design/qr/` (print files of the `https://soomi.cat/app/` QR, same code as `public/assets/images/app-qr.svg`), which is not deployed.
