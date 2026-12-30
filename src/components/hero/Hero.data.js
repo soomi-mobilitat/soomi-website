@@ -1,7 +1,7 @@
 export const heroContent = {
     slogan: {
-        main: 'Comunitat en',
-        highlight: 'moviment',
+        main: 'Comparteix cotxe cada dia',
+        highlight: 'amb la teva gent.',
     },
     descriptionInBold: 'Soomi',
     description: [

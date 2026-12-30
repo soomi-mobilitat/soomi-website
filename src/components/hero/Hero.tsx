@@ -20,7 +20,7 @@ const Hero = () => {
           {/* Left column - Text content. Not animated: it's above the fold and should paint with the HTML */}
           <div>
             {/* Logo + slogan */}
-            <div className="flex flex-col md:flex-row md:items-center md:space-x-8 xl:space-x-0 mb-4">
+            <div className="flex flex-col xl:flex-row xl:items-center mb-4">
               {/* Logo only on wide screens: on smaller screens it already shows in the header */}
               <div className="hidden xl:block shrink-0">
                 <SpacedSoomiLogo
@@ -30,7 +30,7 @@ const Hero = () => {
                   aspectRatio={454.5 / 462} // SVG viewBox
                 />
               </div>
-              <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-snug sm:leading-none mb-2 mt-0 sm:mt-4 text-center md:text-right md:mr-24 xl:text-left xl:mr-0">
+              <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-snug sm:leading-none mb-2 mt-0 sm:mt-4 text-center lg:text-left text-balance">
                 {heroContent.slogan.main} <span className="text-soomi-500">{heroContent.slogan.highlight}</span>
               </h1>
             </div>

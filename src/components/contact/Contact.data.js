@@ -1,21 +1,26 @@
 export const contactContent = {
     header: {
-        title: 'Pròximament disponible',
-        subtitle: "Aviat podràs descarregar l'app i unir-te a la comunitat en moviment.",
+        title: 'Ja disponible',
+        subtitle: "Descarrega l'app, crea el teu compte i comença a compartir trajectes amb la teva comunitat.",
     },
     leftColumn: {
         title: "Aplicació mòbil",
         description1: "Descarrega l'app de Soomi per gaudir d'una mobilitat més sostenible i eficient.",
-        description2: "Pròximament a les principals plataformes.",
+        description2: "Disponible per a iPhone i Android.",
         appStore: {
             src: "/assets/icons/badge-app-store.svg",
-            alt: "Pròximament a l'App Store",
-            disabled: true,
+            alt: "Descarregar a l'App Store",
+            href: "https://apps.apple.com/app/id6833450877",
         },
         googlePlay: {
-            src: "/assets/icons/badge-google-play.svg",
-            alt: "Pròximament a Google Play",
-            disabled: true,
+            src: "/assets/icons/badge-google-play.png",
+            alt: "Baixa a Google Play",
+            href: "https://play.google.com/store/apps/details?id=cat.soomi.app",
+        },
+        qr: {
+            src: "/assets/images/app-qr.svg",
+            alt: "Codi QR per descarregar l'app de Soomi",
+            caption: "Escaneja'l amb el mòbil",
         },
     },
     rightColumn: {
