@@ -42,4 +42,4 @@ Single-page React app (Vite + TypeScript + Tailwind) for the Soomi website — a
 
 **UI components** in `src/components/ui/` are shadcn/ui-style components. `SpacedSoomiLogo` in `src/components/ui/spaced-soomi-logo.tsx` applies corporate logo spacing rules (margin factors differ between `"main"` and `"secondary"` logo types).
 
-**Assets** live in `public/assets/`: SVG icons in `/assets/icons/`, images in `/assets/images/`. Everything under `public/` is deployed, so only put optimized, referenced files there (e.g. resized WebP). Source originals (full-size PNG captures, etc.) go in `design/` at the repo root, e.g. `design/screenshots/` and `design/collaborators/`, which is not deployed.
+**Assets** live in `public/assets/`: SVG icons in `/assets/icons/`, images in `/assets/images/`. Everything under `public/` is deployed, so only put optimized, referenced files there (e.g. resized WebP). Source originals (full-size PNG captures, etc.) go in `design/` at the repo root, e.g. `design/screenshots/`, `design/collaborators/` and `design/qr/` (print files of the `https://soomi.cat/app/` QR, same code as `public/assets/images/app-qr.svg`), which is not deployed.
