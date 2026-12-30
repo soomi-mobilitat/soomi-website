@@ -22,6 +22,7 @@
     <div class="spinner" aria-hidden="true"></div>
     <h1 id="mobile-title">Obrint l'app de Soomi…</h1>
     <p id="mobile-hint">Si l'app no s'obre automàticament, potser encara no la tens instal·lada.</p>
+    <a id="open-link" class="btn hidden" href="#">Obre a Soomi</a>
     <a id="store-link" class="btn" href="#">Descarrega l'app</a>
   </main>
 
@@ -36,56 +37,60 @@
   <footer>Comparteix cotxe cada dia amb la teva gent · <a href="https://soomi.cat">soomi.cat</a></footer>
 
   <script src="config.js"></script>
-  <script>
-    (function () {
-      var ua = navigator.userAgent;
-      var isIOS = /iPhone|iPad|iPod/.test(ua) ||
-                  (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // modern iPad
-      var isAndroid = /Android/.test(ua);
-      var isMobile = isIOS || isAndroid;
+  <script type="module">
+    import { planFor } from "./links.js";
 
-      if (isMobile) {
-        document.getElementById("mobile").classList.remove("hidden");
+    const el = (id) => document.getElementById(id);
+    const plan = planFor({
+      userAgent: navigator.userAgent,
+      maxTouchPoints: navigator.maxTouchPoints,
+      address: window.location.href,
+      app: SOOMI_APP,
+    });
 
-        if (isAndroid) {
-          // Chrome opens the app if installed, otherwise follows the fallback URL to the store.
-          // It may block the automatic launch without a user gesture, so the button carries
-          // the same link.
-          var intentUrl = "intent://open#Intent;scheme=soomi;package=" + SOOMI_APP.androidPackage +
-            ";S.browser_fallback_url=" + encodeURIComponent(SOOMI_APP.androidStore) + ";end";
-          document.getElementById("store-link").href = intentUrl;
-          window.location.href = intentUrl;
-        } else {
-          // iOS: Safari shows an error for a custom scheme when the app is missing. The App Store
-          // page offers to open the app if it's installed.
-          document.getElementById("mobile-title").textContent = "Obrint l'App Store…";
-          document.getElementById("mobile-hint").textContent = "Si no s'obre automàticament, toca el botó.";
-          document.getElementById("store-link").textContent = "Ves a l'App Store";
-          document.getElementById("store-link").href = SOOMI_APP.iosStore;
-          window.location.replace(SOOMI_APP.iosStore);
-        }
+    if (plan.platform === "desktop") {
+      el("desktop").classList.remove("hidden");
 
+      // Only desktops draw the QR: phones don't wait for this library.
+      const script = document.createElement("script");
+      script.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+      script.integrity = "sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==";
+      script.crossOrigin = "anonymous";
+      script.onload = () => {
+        new QRCode(el("qr"), {
+          text: plan.qr,
+          width: 200,
+          height: 200,
+          colorDark: "#1A1A14",
+          colorLight: "#FFFFFF",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      };
+      document.body.appendChild(script);
+    } else {
+      el("mobile").classList.remove("hidden");
+
+      if (plan.shared) {
+        el("mobile-hint").textContent = "Si no s'obre, toca «Obre a Soomi». Si encara no tens l'app, descarrega-la i torna a obrir l'enllaç.";
+        el("open-link").classList.remove("hidden");
+        el("open-link").href = plan.open;
+        el("store-link").classList.add("btn-secondary");
+        el("store-link").href = plan.store;
+      } else if (plan.platform === "ios") {
+        el("mobile-title").textContent = "Obrint l'App Store…";
+        el("mobile-hint").textContent = "Si no s'obre automàticament, toca el botó.";
+        el("store-link").textContent = "Ves a l'App Store";
+        el("store-link").href = plan.store;
       } else {
-        document.getElementById("desktop").classList.remove("hidden");
-
-        // Only desktops draw the QR: phones don't wait for this library.
-        var script = document.createElement("script");
-        script.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
-        script.integrity = "sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==";
-        script.crossOrigin = "anonymous";
-        script.onload = function () {
-          new QRCode(document.getElementById("qr"), {
-            text: window.location.href,
-            width: 200,
-            height: 200,
-            colorDark: "#1A1A14",
-            colorLight: "#FFFFFF",
-            correctLevel: QRCode.CorrectLevel.M
-          });
-        };
-        document.body.appendChild(script);
+        el("store-link").href = plan.open;
       }
-    })();
+
+      if (plan.replace) {
+        window.location.replace(plan.automatic);
+      } else {
+        window.location.href = plan.automatic;
+      }
+    }
   </script>
 </body>
 </html>

@@ -1,0 +1,55 @@
+{
+  "valid": [
+    {
+      "name": "a trip or request",
+      "query": "c=277091bf-5440-4607-b6f9-1c4ff987e2d2&e=ada4cdd1-e665-4685-80ae-3ec8872acf09&d=2027-01-12",
+      "values": {
+        "c": "277091bf-5440-4607-b6f9-1c4ff987e2d2",
+        "e": "ada4cdd1-e665-4685-80ae-3ec8872acf09",
+        "d": "2027-01-12"
+      }
+    },
+    {
+      "name": "a community",
+      "query": "c=277091bf-5440-4607-b6f9-1c4ff987e2d2",
+      "values": { "c": "277091bf-5440-4607-b6f9-1c4ff987e2d2" }
+    },
+    {
+      "name": "parameters added by other apps",
+      "query": "fbclid=abc&c=277091bf-5440-4607-b6f9-1c4ff987e2d2&utm_source=whatsapp",
+      "values": { "c": "277091bf-5440-4607-b6f9-1c4ff987e2d2" }
+    },
+    {
+      "name": "upper case ids",
+      "query": "c=277091BF-5440-4607-B6F9-1C4FF987E2D2",
+      "values": { "c": "277091bf-5440-4607-b6f9-1c4ff987e2d2" }
+    },
+    {
+      "name": "29 February of a leap year",
+      "query": "c=277091bf-5440-4607-b6f9-1c4ff987e2d2&e=ada4cdd1-e665-4685-80ae-3ec8872acf09&d=2028-02-29",
+      "values": {
+        "c": "277091bf-5440-4607-b6f9-1c4ff987e2d2",
+        "e": "ada4cdd1-e665-4685-80ae-3ec8872acf09",
+        "d": "2028-02-29"
+      }
+    }
+  ],
+  "invalid": [
+    { "name": "nothing", "query": "" },
+    { "name": "only other parameters", "query": "utm_source=whatsapp" },
+    { "name": "an empty community", "query": "c=" },
+    { "name": "a community that isn't a UUID", "query": "c=1" },
+    { "name": "a community cut short", "query": "c=277091bf-5440-4607-b6f9-1c4ff987e2d" },
+    { "name": "a trip without its community", "query": "e=ada4cdd1-e665-4685-80ae-3ec8872acf09&d=2027-01-12" },
+    { "name": "a trip without its day", "query": "c=277091bf-5440-4607-b6f9-1c4ff987e2d2&e=ada4cdd1-e665-4685-80ae-3ec8872acf09" },
+    { "name": "a day without its trip", "query": "c=277091bf-5440-4607-b6f9-1c4ff987e2d2&d=2027-01-12" },
+    { "name": "a trip that isn't a UUID", "query": "c=277091bf-5440-4607-b6f9-1c4ff987e2d2&e=abc&d=2027-01-12" },
+    { "name": "a day that doesn't exist", "query": "c=277091bf-5440-4607-b6f9-1c4ff987e2d2&e=ada4cdd1-e665-4685-80ae-3ec8872acf09&d=2027-02-31" },
+    { "name": "29 February of another year", "query": "c=277091bf-5440-4607-b6f9-1c4ff987e2d2&e=ada4cdd1-e665-4685-80ae-3ec8872acf09&d=2027-02-29" },
+    { "name": "a day in another format", "query": "c=277091bf-5440-4607-b6f9-1c4ff987e2d2&e=ada4cdd1-e665-4685-80ae-3ec8872acf09&d=12/01/2027" },
+    { "name": "a script", "query": "c=%3Cscript%3Ealert(1)%3C/script%3E" },
+    { "name": "the end of an Android intent", "query": "c=277091bf-5440-4607-b6f9-1c4ff987e2d2;end" },
+    { "name": "a line break after the id", "query": "c=277091bf-5440-4607-b6f9-1c4ff987e2d2%0A" },
+    { "name": "a broken escape", "query": "c=%E0%A4%A" }
+  ]
+}
