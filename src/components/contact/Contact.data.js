@@ -1,7 +1,7 @@
 export const contactContent = {
     header: {
         title: 'Ja disponible',
-        subtitle: "Ja pots descarregar l'app. Podràs crear-hi el teu compte a partir del gener de 2027, quan obrim els registres.",
+        subtitle: "Descarrega l'app, crea el teu compte i comença a compartir trajectes amb la teva comunitat.",
     },
     leftColumn: {
         title: "Aplicació mòbil",
