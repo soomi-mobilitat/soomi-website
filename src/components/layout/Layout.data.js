@@ -8,7 +8,7 @@ export const navItems = [
 ];
 
 export const footerContent = {
-    slogan: "Comunitat en moviment",
+    slogan: "Comparteix cotxe cada dia amb la teva gent.",
     email: "contacte@soomi.cat",
     contactLabel: "Escriu-nos a",
     instagram: {

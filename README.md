@@ -1,6 +1,6 @@
 # Soomi Website
 
-Web oficial de **Soomi**, comunitat en moviment.
+Web oficial de **Soomi**. Comparteix cotxe cada dia amb la teva gent.
 
 ## Instal·lació
 
