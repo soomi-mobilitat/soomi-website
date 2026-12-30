@@ -20,8 +20,8 @@
   <!-- Mobile view -->
   <main id="mobile" class="card hidden">
     <div class="spinner" aria-hidden="true"></div>
-    <h1>Obrint l'app de Soomi…</h1>
-    <p>Si l'app no s'obre automàticament, potser encara no la tens instal·lada.</p>
+    <h1 id="mobile-title">Obrint l'app de Soomi…</h1>
+    <p id="mobile-hint">Si l'app no s'obre automàticament, potser encara no la tens instal·lada.</p>
     <a id="store-link" class="btn" href="#">Descarrega l'app</a>
   </main>
 
@@ -36,7 +36,6 @@
   <footer>Comunitat en moviment · <a href="https://soomi.cat">soomi.cat</a></footer>
 
   <script src="config.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous"></script>
   <script>
     (function () {
       var ua = navigator.userAgent;
@@ -57,25 +56,34 @@
           document.getElementById("store-link").href = intentUrl;
           window.location.href = intentUrl;
         } else {
-          // iOS: custom schemes either open the app or do nothing — timer covers the fallback.
+          // iOS: Safari shows an error for a custom scheme when the app is missing. The App Store
+          // page offers to open the app if it's installed.
+          document.getElementById("mobile-title").textContent = "Obrint l'App Store…";
+          document.getElementById("mobile-hint").textContent = "Si no s'obre automàticament, toca el botó.";
+          document.getElementById("store-link").textContent = "Ves a l'App Store";
           document.getElementById("store-link").href = SOOMI_APP.iosStore;
-          window.location.href = SOOMI_APP.scheme;
-          setTimeout(function () {
-            if (!document.hidden) { window.location.href = SOOMI_APP.iosStore; }
-          }, 2000);
+          window.location.replace(SOOMI_APP.iosStore);
         }
 
       } else {
         document.getElementById("desktop").classList.remove("hidden");
 
-        new QRCode(document.getElementById("qr"), {
-          text: window.location.href,
-          width: 200,
-          height: 200,
-          colorDark: "#1A1A14",
-          colorLight: "#FFFFFF",
-          correctLevel: QRCode.CorrectLevel.M
-        });
+        // Only desktops draw the QR: phones don't wait for this library.
+        var script = document.createElement("script");
+        script.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+        script.integrity = "sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==";
+        script.crossOrigin = "anonymous";
+        script.onload = function () {
+          new QRCode(document.getElementById("qr"), {
+            text: window.location.href,
+            width: 200,
+            height: 200,
+            colorDark: "#1A1A14",
+            colorLight: "#FFFFFF",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        };
+        document.body.appendChild(script);
       }
     })();
   </script>
