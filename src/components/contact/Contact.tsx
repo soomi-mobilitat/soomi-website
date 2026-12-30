@@ -70,10 +70,9 @@ const Contact = () => {
                     <img
                       src={contactContent.leftColumn.appStore.src}
                       alt={contactContent.leftColumn.appStore.alt}
-                      width={144}
-                      height={48}
+                      width={162}
+                      height={51}
                       loading="lazy"
-                      className="h-12"
                     />
                   </a>
                   <a
@@ -88,7 +87,6 @@ const Contact = () => {
                       width={162}
                       height={48}
                       loading="lazy"
-                      className="h-12"
                     />
                   </a>
                 </div>

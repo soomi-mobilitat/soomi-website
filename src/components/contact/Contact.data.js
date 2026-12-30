@@ -9,12 +9,12 @@ export const contactContent = {
         description2: "Disponible per a iPhone i Android.",
         appStore: {
             src: "/assets/icons/badge-app-store.svg",
-            alt: "Descarrega-la a l'App Store",
+            alt: "Descarregar a l'App Store",
             href: "https://apps.apple.com/app/id6833450877",
         },
         googlePlay: {
-            src: "/assets/icons/badge-google-play.svg",
-            alt: "Disponible a Google Play",
+            src: "/assets/icons/badge-google-play.png",
+            alt: "Baixa a Google Play",
             href: "https://play.google.com/store/apps/details?id=cat.soomi.app",
         },
         qr: {
