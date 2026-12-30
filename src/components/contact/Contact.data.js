@@ -17,6 +17,11 @@ export const contactContent = {
             alt: "Disponible a Google Play",
             href: "https://play.google.com/store/apps/details?id=cat.soomi.app",
         },
+        qr: {
+            src: "/assets/images/app-qr.svg",
+            alt: "Codi QR per descarregar l'app de Soomi",
+            caption: "Escaneja'l amb el mòbil",
+        },
     },
     rightColumn: {
         title: "Vols saber més sobre el projecte?",

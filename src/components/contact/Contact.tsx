@@ -4,12 +4,13 @@ import { contactContent } from './Contact.data.js';
 import { footerContent } from '@/components/layout/Layout.data.js';
 import InstagramIcon from '@/components/ui/instagram-icon';
 
-const MOBILE_BREAKPOINT = 768
+// Below this width the columns are stacked (Tailwind's lg)
+const STACKED_BREAKPOINT = 1024
 
 const Contact = () => {
   useEffect(() => {
     const handleHashScroll = () => {
-      if (window.location.hash === '#contacte' && window.innerWidth < MOBILE_BREAKPOINT) {
+      if (window.location.hash === '#contacte' && window.innerWidth < STACKED_BREAKPOINT) {
         const contactCol = document.querySelector('.right-column');
         contactCol?.scrollIntoView({ behavior: 'smooth' });
       }
@@ -33,7 +34,7 @@ const Contact = () => {
             <h2 className="heading-lg text-gray-900 mb-4">
               {contactContent.header.title}
             </h2>
-            <p className="body-base text-gray-600 max-w-2xl mx-auto">
+            <p className="body-base text-gray-600 max-w-2xl mx-auto text-balance">
               {contactContent.header.subtitle}
             </p>
           </div>
@@ -41,15 +42,15 @@ const Contact = () => {
 
         {/* Columns */}
         <div className="bg-white rounded-2xl p-10 shadow-xs border border-gray-100 animate-on-scroll">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
 
             {/* LEFT */}
-            <div className="flex flex-col h-full text-center md:text-left justify-between">
+            <div className="flex flex-col h-full text-center lg:text-left justify-between">
               <div>
                 <h3 className="text-center heading-md text-gray-900 mb-4">
                   {contactContent.leftColumn.title}
                 </h3>
-                <p className="text-gray-600 md:text-justify whitespace-pre-line">
+                <p className="text-gray-600 whitespace-pre-line">
                   {contactContent.leftColumn.description1}
                 </p>
                 <p className="text-gray-600 mb-4 whitespace-pre-line">
@@ -57,48 +58,64 @@ const Contact = () => {
                 </p>
               </div>
 
-              {/* Badges bottom */}
-              <div className="justify-center flex flex-col sm:flex-row items-center md:items-start gap-4 lg:gap-8 pb-4 md:pb-0">
-                <a
-                  href={contactContent.leftColumn.appStore.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block transition-opacity hover:opacity-80"
-                >
+              {/* Store badges, with the QR beside them except on phones */}
+              <div className="flex items-center justify-center gap-10 lg:gap-8 xl:gap-12">
+                <div className="flex flex-col items-center md:items-start gap-4">
+                  <a
+                    href={contactContent.leftColumn.appStore.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block transition-opacity hover:opacity-80"
+                  >
+                    <img
+                      src={contactContent.leftColumn.appStore.src}
+                      alt={contactContent.leftColumn.appStore.alt}
+                      width={144}
+                      height={48}
+                      loading="lazy"
+                      className="h-12"
+                    />
+                  </a>
+                  <a
+                    href={contactContent.leftColumn.googlePlay.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block transition-opacity hover:opacity-80"
+                  >
+                    <img
+                      src={contactContent.leftColumn.googlePlay.src}
+                      alt={contactContent.leftColumn.googlePlay.alt}
+                      width={162}
+                      height={48}
+                      loading="lazy"
+                      className="h-12"
+                    />
+                  </a>
+                </div>
+                <figure className="hidden md:block shrink-0 text-center">
                   <img
-                    src={contactContent.leftColumn.appStore.src}
-                    alt={contactContent.leftColumn.appStore.alt}
-                    width={144}
-                    height={48}
+                    src={contactContent.leftColumn.qr.src}
+                    alt={contactContent.leftColumn.qr.alt}
+                    // 4 px per QR module plus the border: whole pixels keep it sharp
+                    width={150}
+                    height={150}
                     loading="lazy"
-                    className="h-12 lg:mr-8"
+                    className="mx-auto rounded-lg border border-gray-200"
                   />
-                </a>
-                <a
-                  href={contactContent.leftColumn.googlePlay.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block transition-opacity hover:opacity-80"
-                >
-                  <img
-                    src={contactContent.leftColumn.googlePlay.src}
-                    alt={contactContent.leftColumn.googlePlay.alt}
-                    width={162}
-                    height={48}
-                    loading="lazy"
-                    className="h-12"
-                  />
-                </a>
+                  <figcaption className="mt-2 text-sm text-gray-600">
+                    {contactContent.leftColumn.qr.caption}
+                  </figcaption>
+                </figure>
               </div>
             </div>
 
             {/* RIGHT */}
-            <div className="right-column flex flex-col h-full text-center md:text-left scroll-mt-32 justify-between">
+            <div className="right-column flex flex-col h-full text-center lg:text-left scroll-mt-32 justify-between">
               <div>
                 <h3 className="text-center heading-md text-gray-900 mb-4">
                   {contactContent.rightColumn.title}
                 </h3>
-                <p className="text-gray-600 mb-6 md:text-justify whitespace-pre-line">
+                <p className="text-gray-600 mb-6 whitespace-pre-line">
                   {contactContent.rightColumn.description}
                 </p>
               </div>
